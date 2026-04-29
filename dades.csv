@@ -1,0 +1,28 @@
+import os
+import time
+import csv
+from datetime import datetime
+
+# Configuració del fitxer
+FILE_NAME = "temperatures.csv"
+
+def get_temp():
+    # Simulació de lectura del sensor B20
+    # En un cas real, llegiríem de /sys/bus/w1/devices/28-xxxx/w1_slave
+    import random
+    return round(random.uniform(18.0, 25.0), 2)
+
+def save_to_csv(temp):
+    file_exists = os.path.isfile(FILE_NAME)
+    with open(FILE_NAME, mode='a', newline='') as f:
+        writer = csv.writer(f)
+        if not file_exists:
+            writer.writerow(["Data", "Hora", "Temperatura"])
+        
+        now = datetime.now()
+        writer.writerow([now.strftime("%Y-%m-%d"), now.strftime("%H:%M:%S"), temp])
+
+if __name__ == "__main__":
+    temp = get_temp()
+    save_to_csv(temp)
+    print(f"Dada desada: {temp}ºC")
